@@ -1,0 +1,49 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "OFFSET includes index zero. The source lists a(0) = 315, consistent with the frozen expression since 0! equals one.",
+      "clause": "index_domain",
+      "conclusion": "The universal binder contains the complete parity equivalence. The exponent witness is chosen within the scope of the fixed index.",
+      "definitions": "The README defines a(n) at each nonnegative index. The bound variable n also supplies the arguments of the factorials in the Lean quotient.",
+      "dependencies": "The index range follows from the OEIS OFFSET and the displayed sequence data. The Lean binder uses ℕ from the Mathlib environment.",
+      "hypotheses": "The source restricts the index to nonnegative integers. The Lean type ℕ gives exactly that domain, with no further premise on the index.",
+      "nonvacuity": "The source lists a(0) = 315 and a(1) = 280. These give concrete odd and even terms in the stated domain.",
+      "quantifiers": "The conjecture ranges over the terms of A361034. OFFSET sets the first index to zero. The Lean binder is universal over n : ℕ.",
+      "scope_and_credit": "The domain is that of Peter Bala’s parity conjecture. The associated divisibility assertion has its own source locus in the preceding COMMENTS paragraph.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 0 the numerator is 2520 × 0! and the denominator is 0! × (2!)³. Their quotient is the source value 315.",
+      "clause": "factorial_quotient",
+      "conclusion": "Odd is applied to the complete quotient. Divisibility for this row makes the natural quotient exactly the integer value specified by OEIS.",
+      "definitions": "The numerator is 2520 times the factorial of 4n. The denominator is n factorial times the cube of (n+2) factorial. The Lean parentheses preserve the grouping.",
+      "dependencies": "Mathlib supplies natural factorials and division. The fixed quotient_odd calls integrality, and result discharges the premises for shift 2.",
+      "hypotheses": "The factorial arguments are nonnegative and the denominator is positive. The fixed upstream proof supplies denominator divisibility for coefficient 2520 and shift 2.",
+      "nonvacuity": "The product of factorials in the denominator is positive for all n. In particular, the quotient gives 315 at zero and 280 at one.",
+      "quantifiers": "The heading specifies one term for each nonnegative index. The expression on the Lean side uses the same universally bound n.",
+      "scope_and_credit": "The heading and FORMULA of Peter Bala’s A361034 define the quotient. The TrureTuring proof supplies its exact natural division for this row.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The allowed endpoint k = 1 gives n = 0 and the odd term 315. Excluding k = 0 prevents truncated subtraction from producing a spurious witness.",
+      "clause": "odd_biconditional",
+      "conclusion": "The source says iff and the target uses ↔. Oddness implies the existence of the bounded exponent, and the existence of that exponent implies oddness.",
+      "definitions": "The predicate Odd is natural-number oddness. The right side subtracts two after raising two to k, with 1 ≤ k ensuring 2 ≤ 2^k.",
+      "dependencies": "The frozen statement uses Mathlib Odd, natural powers and subtraction. Unfolding the fixed upstream claim and sequence definition exposes the same proposition.",
+      "hypotheses": "The lower bound k ≥ 1 is a conjunct constraining the existential witness. Both implications apply at every natural index.",
+      "nonvacuity": "Index zero has the witness k = 1. Index one has an even term and n + 2 = 3, which cannot be a power of two.",
+      "quantifiers": "For each n the target asks for an existential k : ℕ on the right side of the equivalence. A source integer witness at least one is a natural number.",
+      "scope_and_credit": "Peter Bala posed both directions in the last COMMENTS paragraph. TrureTuring contributors proved the complete biconditional in BalaA361034Parity.result.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "e980672e71c82c07fbd1a89ff44d7bd5198ea5bf92a80704cfc7c7860efd50e6",
+  "repository": "lean4human/L4H-20261210-103156-BD2A-BalaA361034FactorialRatioParity",
+  "reviewer_operation": "site-review-tc6pspGxUQ5KSA2PatIwRLpSF3DnC_xDx_SxW1vaYmI",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The OEIS A361034 heading and FORMULA define the quotient. OFFSET and the first listed term set the initial index to zero. The final COMMENTS paragraph asks for both directions of the parity criterion with the exponent bound k ≥ 1. The frozen README preserves these clauses and the frozen Target encodes the same natural-index quotient and equivalence. The earlier COMMENTS paragraph poses a separately reviewable divisibility assertion. The fixed upstream proof supplies exact natural quotient semantics for A361034 and settles the complete parity claim.",
+  "source_digest": "573e0da2191be4ef6b13ebb1d798aa3956cb10fe75dd01a21c5ba8229a4ce500",
+  "target_id": "proposition"
+}

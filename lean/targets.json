@@ -24,6 +24,30 @@
           "value": "这个充要条件将 A361034 每一项的奇偶性化为判断下标加二是否为二的幂。"
         }
       },
+      "review": {
+        "boundary_cases": "At n = 0 the quotient is 315 and k = 1 is a witness. The lower bound makes the subtraction exact in the natural index equality.",
+        "correspondence": {
+          "conclusion": "For every index the quotient is odd exactly when the index is two less than a power of two whose exponent is at least one.",
+          "correspondence": "The quotient grouping, quantifier order, oddness, exponent bound and both implications agree. The fixed upstream divisibility argument justifies natural division for this row.",
+          "definitions": "The numerator is 2520 times the factorial of four times n. The denominator is the factorial of n times the cube of the factorial of n plus two.",
+          "hypotheses": "The index is nonnegative, and the exponent is existentially quantified within each index with lower bound one.",
+          "reviewer": "site-review-tc6pspGxUQ5KSA2PatIwRLpSF3DnC_xDx_SxW1vaYmI",
+          "scope": "The target covers A361034 COMMENTS line 204. The A361034 integrality assertion at line 202 and the A361035 claims have their own source loci.",
+          "source_statement": "OEIS A361034 heading line 131 gives the quotient, OFFSET line 184 starts the index at zero, and COMMENTS line 204 states the parity equivalence."
+        },
+        "dependencies": "The frozen target imports Mathlib. The solution imports the fixed TrureTuring module and cites result after unfolding the two sequence and target definitions.",
+        "domains": "Both the source index and the Lean index range over the nonnegative integers. An exponent k at least one can be represented as a natural number.",
+        "evidence": {
+          "audit_sha256": "0d303504e2356d8b22028672dbbabe6c8385066f77754516d18edb6ba8ed0d00",
+          "owner_pull_request": 1,
+          "proposal_sha256": "e980672e71c82c07fbd1a89ff44d7bd5198ea5bf92a80704cfc7c7860efd50e6"
+        },
+        "nonvacuity": "The displayed OEIS data start with 315 and 280 at n = 0 and n = 1, so the domain contains both an odd term and an even term.",
+        "preparer": "site-publication-21a5bbbfee950f784e073d14618a41c89fe8c237",
+        "reviewer": "site-review-tc6pspGxUQ5KSA2PatIwRLpSF3DnC_xDx_SxW1vaYmI",
+        "source_sha256": "573e0da2191be4ef6b13ebb1d798aa3956cb10fe75dd01a21c5ba8229a4ce500",
+        "target_digest": "1c0dc247f9ac54567764ec18becddf42548473dbbec71f2e01b8ce43e5815c1b"
+      },
       "source": {
         "authors": [
           "Peter Bala"
@@ -34,7 +58,7 @@
         "revision": "21a5bbbfee950f784e073d14618a41c89fe8c237",
         "sha256": "573e0da2191be4ef6b13ebb1d798aa3956cb10fe75dd01a21c5ba8229a4ce500"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "1c0dc247f9ac54567764ec18becddf42548473dbbec71f2e01b8ce43e5815c1b"
     }
   }
