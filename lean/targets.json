@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-103156-BD2A-BalaA361034FactorialRatioParity",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each nonnegative integer $n$, define the term $a(n)$ of OEIS A361034 by\n\n$$a(n)=\\frac{2520(4n)!}{n!\\,((n+2)!)^3}.$$\n\nProve that $a(n)$ is odd if and only if $n=2^k-2$ for some integer $k\\ge 1$.",
+          "title": "Peter Bala’s OEIS A361034 parity conjecture",
+          "value": "The biconditional determines the parity of every term of A361034 from whether the index plus two is a power of two."
+        },
+        "zh": {
+          "statement": "对每个非负整数 $n$，定义 OEIS A361034 的第 $n$ 项 $a(n)$ 为\n\n$$a(n)=\\frac{2520(4n)!}{n!\\,((n+2)!)^3}.$$\n\n证明 $a(n)$ 为奇数，当且仅当存在整数 $k\\ge 1$，使得 $n=2^k-2$。",
+          "title": "Peter Bala 的 OEIS A361034 奇偶性猜想",
+          "value": "这个充要条件将 A361034 每一项的奇偶性化为判断下标加二是否为二的幂。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Peter Bala"
+        ],
+        "locator": "OEIS A361034, COMMENTS, final paragraph. The entry heading and FORMULA give the factorial quotient. OFFSET starts at zero.",
+        "path": "README.md",
+        "prior_credit": "Peter Bala stated the conjecture in OEIS A361034. The TrureTuring contributors proved both directions for every nonnegative index, including zero, with the original lower bound on the exponent.",
+        "revision": "21a5bbbfee950f784e073d14618a41c89fe8c237",
+        "sha256": "573e0da2191be4ef6b13ebb1d798aa3956cb10fe75dd01a21c5ba8229a4ce500"
+      },
+      "state": "preparing",
+      "target_digest": "1c0dc247f9ac54567764ec18becddf42548473dbbec71f2e01b8ce43e5815c1b"
+    }
+  }
 }
