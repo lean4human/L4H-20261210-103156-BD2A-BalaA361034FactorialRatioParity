@@ -1,0 +1,87 @@
+{
+  "clauses": [
+    {
+      "excerpt": "The index $n$ ranges over the nonnegative integers, including zero.",
+      "id": "index_domain",
+      "lean_fragment": "∀ n : ℕ,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$a(n)=\\frac{2520(4n)!}{n!\\,((n+2)!)^3}.$$",
+      "id": "factorial_quotient",
+      "lean_fragment": "2520 * (4 * n).factorial / (n.factorial * (n + 2).factorial ^ 3)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that $a(n)$ is odd if and only if $n=2^k-2$ for some integer $k\\ge 1$.",
+      "id": "odd_biconditional",
+      "lean_fragment": "    Odd (2520 * (4 * n).factorial / (n.factorial * (n + 2).factorial ^ 3)) ↔\n      ∃ k : ℕ, 1 ≤ k ∧ n = 2 ^ k - 2",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-21a5bbbfee950f784e073d14618a41c89fe8c237",
+  "reading": {
+    "en": {
+      "contribution": "The frozen Lean proposition represents the quotient at every natural index and encodes both directions of the parity criterion with the original exponent bound.",
+      "credit": "Peter Bala posed the conjecture in OEIS A361034, COMMENTS. The TrureTuring contributors supplied the fixed formal proof BalaA361034Parity.result.",
+      "motivation": "Bala’s criterion identifies which terms of the A361034 factorial quotient are odd directly from the index.",
+      "statement": "For each nonnegative integer $n$, define the term $a(n)$ of OEIS A361034 by\n\n$$a(n)=\\frac{2520(4n)!}{n!\\,((n+2)!)^3}.$$\n\nProve that $a(n)$ is odd if and only if $n=2^k-2$ for some integer $k\\ge 1$.",
+      "title": "Peter Bala’s OEIS A361034 parity conjecture"
+    },
+    "zh": {
+      "contribution": "冻结的 Lean 命题保留了原文的阶乘商、包括零的全体自然数下标、双向奇偶条件和指数下界。",
+      "credit": "Peter Bala 在 OEIS A361034 的 COMMENTS 提出猜想。TrureTuring 贡献者的固定声明 BalaA361034Parity.result 给出完整证明。",
+      "motivation": "Bala 的判据由下标直接确定 A361034 阶乘商数列的奇数项。",
+      "statement": "对每个非负整数 $n$，定义 OEIS A361034 的第 $n$ 项 $a(n)$ 为\n\n$$a(n)=\\frac{2520(4n)!}{n!\\,((n+2)!)^3}.$$\n\n证明 $a(n)$ 为奇数，当且仅当存在整数 $k\\ge 1$，使得 $n=2^k-2$。",
+      "title": "Peter Bala 的 OEIS A361034 奇偶性猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-103156-BD2A-BalaA361034FactorialRatioParity",
+  "review_scope": {
+    "boundary_cases": "At n = 0 the quotient is 315 and k = 1 is a witness. The lower bound makes the subtraction exact in the natural index equality.",
+    "correspondence": {
+      "conclusion": "For every index the quotient is odd exactly when the index is two less than a power of two whose exponent is at least one.",
+      "correspondence": "The quotient grouping, quantifier order, oddness, exponent bound and both implications agree. The fixed upstream divisibility argument justifies natural division for this row.",
+      "definitions": "The numerator is 2520 times the factorial of four times n. The denominator is the factorial of n times the cube of the factorial of n plus two.",
+      "hypotheses": "The index is nonnegative, and the exponent is existentially quantified within each index with lower bound one.",
+      "reviewer": "site-review-tc6pspGxUQ5KSA2PatIwRLpSF3DnC_xDx_SxW1vaYmI",
+      "scope": "The target covers A361034 COMMENTS line 204. The A361034 integrality assertion at line 202 and the A361035 claims have their own source loci.",
+      "source_statement": "OEIS A361034 heading line 131 gives the quotient, OFFSET line 184 starts the index at zero, and COMMENTS line 204 states the parity equivalence."
+    },
+    "dependencies": "The frozen target imports Mathlib. The solution imports the fixed TrureTuring module and cites result after unfolding the two sequence and target definitions.",
+    "domains": "Both the source index and the Lean index range over the nonnegative integers. An exponent k at least one can be represented as a natural number.",
+    "nonvacuity": "The displayed OEIS data start with 315 and 280 at n = 0 and n = 1, so the domain contains both an odd term and an even term.",
+    "preparer": "site-publication-21a5bbbfee950f784e073d14618a41c89fe8c237",
+    "reviewer": "site-review-tc6pspGxUQ5KSA2PatIwRLpSF3DnC_xDx_SxW1vaYmI",
+    "source_sha256": "573e0da2191be4ef6b13ebb1d798aa3956cb10fe75dd01a21c5ba8229a4ce500",
+    "target_digest": "1c0dc247f9ac54567764ec18becddf42548473dbbec71f2e01b8ce43e5815c1b"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Peter Bala"
+    ],
+    "locator": "OEIS A361034, COMMENTS, final paragraph. The entry heading and FORMULA give the factorial quotient. OFFSET starts at zero.",
+    "path": "README.md",
+    "prior_credit": "Peter Bala stated the conjecture in OEIS A361034. The TrureTuring contributors proved both directions for every nonnegative index, including zero, with the original lower bound on the exponent.",
+    "revision": "21a5bbbfee950f784e073d14618a41c89fe8c237",
+    "sha256": "573e0da2191be4ef6b13ebb1d798aa3956cb10fe75dd01a21c5ba8229a4ce500"
+  },
+  "source_digest": "573e0da2191be4ef6b13ebb1d798aa3956cb10fe75dd01a21c5ba8229a4ce500",
+  "sources": {
+    "README.md": {
+      "sha256": "573e0da2191be4ef6b13ebb1d798aa3956cb10fe75dd01a21c5ba8229a4ce500"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ,\n    Odd (2520 * (4 * n).factorial / (n.factorial * (n + 2).factorial ^ 3)) ↔\n      ∃ k : ℕ, 1 ≤ k ∧ n = 2 ^ k - 2\n",
+    "state": "preparing",
+    "target_digest": "1c0dc247f9ac54567764ec18becddf42548473dbbec71f2e01b8ce43e5815c1b"
+  },
+  "target_id": "proposition"
+}
